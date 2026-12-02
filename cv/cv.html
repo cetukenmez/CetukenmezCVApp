@@ -9,22 +9,29 @@
 <!--
     ATS-friendly version. Rules this file follows on purpose:
     - one column, DOM order = reading order, no tables/grids/floats for content
-    - standard section headings, no letter-spacing or text-transform on any text
+    - standard section headings in the conventional order for an experienced profile:
+      Summary, Work Experience, Education, Skills, Languages, then the optional sections
+    - work experience in reverse chronological order (current roles first), 2-4 bullets per role,
+      every bullet starts with an action verb
+    - no letter-spacing or text-transform on any text
     - dates, company and location are plain inline text on one line
-    - real bullet characters, no icons, no photo, no text inside images
+    - real bullet characters, no icons, no text inside images
+    - the photo is a plain float at the start of the header. Do not use position: relative/absolute
+      here: a positioned header is painted last, and text extractors then read the name and contact
+      lines after the rest of the page
     - URLs and hyphenated terms never wrap (a wrapped hyphen is dropped by text extractors)
-    - system fonts only (Calibri/Arial)
+    - system fonts only (Calibri/Arial), body text 10.5pt, page margins 14mm or more
     The designed two-column version lives in cv-visual.html.
 -->
 <style>
-    @page { size: A4; margin: 8mm 14mm 7mm 14mm; }
+    @page { size: A4; margin: 14mm 16mm 14mm 16mm; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
     body {
         font-family: Calibri, Arial, Helvetica, sans-serif;
-        font-size: 9.8pt; line-height: 1.21; color: #1f2937;
+        font-size: 10.5pt; line-height: 1.32; color: #1f2937;
         hyphens: manual;
         font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
     }
@@ -32,55 +39,50 @@
     a { color: inherit; text-decoration: none; }
     .nw { white-space: nowrap; }
 
-    h1 { font-size: 20pt; line-height: 1.1; color: #0f172a; font-weight: 700; }
-    .title { font-size: 11.4pt; font-weight: 700; color: #1d4ed8; margin-top: .6mm; }
-    .contact { margin-top: 1mm; font-size: 9.8pt; color: #334155; }
+    h1 { font-size: 22pt; line-height: 1.1; color: #0f172a; font-weight: 700; }
+    .title { font-size: 12.5pt; font-weight: 700; color: #1d4ed8; margin-top: 1mm; }
+    .contact { margin-top: 1.6mm; color: #334155; }
+    header { min-height: 30mm; }
+    .photo { float: right; width: 30mm; height: 30mm; margin-left: 6mm; border-radius: 2mm; object-fit: cover; }
 
     h2 {
-        font-size: 11.2pt; font-weight: 700; color: #1d4ed8;
-        margin-top: 1.8mm; margin-bottom: .8mm; padding-bottom: .5mm;
+        font-size: 12.5pt; font-weight: 700; color: #1d4ed8;
+        margin-top: 4.6mm; margin-bottom: 1.8mm; padding-bottom: .8mm;
         border-bottom: .35mm solid #cbd5e1;
         break-after: avoid;
     }
 
-    h3 { font-size: 10.3pt; font-weight: 700; color: #0f172a; break-after: avoid; }
-    .meta { color: #475569; }
-    .job, .entry { margin-bottom: 1.1mm; break-inside: avoid; }
+    h3 { font-size: 11.2pt; font-weight: 700; color: #0f172a; break-after: avoid; }
+    .meta { color: #475569; break-after: avoid; }
+    .meta:last-child { break-after: auto; }
+    .job, .entry { margin-bottom: 3mm; break-inside: avoid; }
     .entry.flow { break-inside: auto; }
     li { break-inside: avoid; }
     .job:last-child, .entry:last-child { margin-bottom: 0; }
 
-    ul { list-style: none; margin: .3mm 0 0 1.2mm; }
-    li { margin-bottom: 0; padding-left: 3.4mm; text-indent: -3.4mm; }
-    li::before { content: "•"; display: inline-block; width: 3.4mm; text-indent: 0; color: #1d4ed8; }
+    ul { list-style: none; margin: .8mm 0 0 1.2mm; }
+    li { margin-bottom: .5mm; padding-left: 3.8mm; text-indent: -3.8mm; }
+    li::before { content: "•"; display: inline-block; width: 3.8mm; text-indent: 0; color: #1d4ed8; }
     p { margin: 0; }
-    .tech { margin-top: .4mm; }
-    .skills p { margin-bottom: .2mm; }
+    .tech { margin-top: .8mm; }
+    .skills p { margin-bottom: .7mm; }
     b, strong { font-weight: 700; color: #0f172a; }
 </style>
 </head>
 <body>
 
 <header>
+    <img class="photo" src="photo.jpg" alt="" />
     <h1>Can Erdem Tükenmez</h1>
     <p class="title">Software Developer | .NET Backend and Mobile</p>
     <p class="contact">İzmir, Türkiye | <span class="nw">+90 554 831 48 79</span> | <a class="nw" href="mailto:cetukenmez@gmail.com">cetukenmez@gmail.com</a></p>
-    <p class="contact" style="margin-top:0">LinkedIn: <a class="nw" href="https://www.linkedin.com/in/can-erdem-tukenmez/">linkedin.com/in/can-erdem-tukenmez</a> | GitHub: <a class="nw" href="https://github.com/cetukenmez">github.com/cetukenmez</a> | Web: <a class="nw" href="https://canerdemtukenmez.com.tr">canerdemtukenmez.com.tr</a></p>
+    <p class="contact" style="margin-top:0">LinkedIn: <a class="nw" href="https://www.linkedin.com/in/can-erdem-tukenmez/">linkedin.com/in/can-erdem-tukenmez</a> | GitHub: <a class="nw" href="https://github.com/cetukenmez">github.com/cetukenmez</a></p>
+    <p class="contact" style="margin-top:0">Web: <a class="nw" href="https://canerdemtukenmez.com.tr">canerdemtukenmez.com.tr</a></p>
 </header>
 
 <section>
     <h2>Summary</h2>
     <p>Software Developer with 8+ years of experience building backend systems and web applications with C# and .NET, currently a .NET Developer at Migros, Türkiye's leading grocery retailer. Strong in ASP.NET Core, ASP.NET MVC, Web API and Oracle PL/SQL. I also build and publish .NET MAUI mobile apps, five of them live on the App Store and Google Play. M.Sc. in Software Engineering.</p>
-</section>
-
-<section class="skills">
-    <h2>Skills</h2>
-    <p><b>Backend:</b> C#, .NET 10, .NET Core, ASP.NET Core, ASP.NET MVC, Web API, REST, Entity Framework Core, ADO.NET, OOP</p>
-    <p><b>Mobile:</b> .NET MAUI, Xamarin, iOS, Android, App Store and Google Play publishing</p>
-    <p><b>Databases:</b> Oracle, PL/SQL, MySQL, MariaDB, T-SQL, SQL</p>
-    <p><b>Frontend:</b> HTML5, CSS3, JavaScript, jQuery, Bootstrap, Razor</p>
-    <p><b>Tools and Platforms:</b> Git, GitHub, Azure DevOps, Visual Studio, Linux, Apache, systemd</p>
-    <p><b>Languages:</b> Turkish (Native), English (Professional working proficiency)</p>
 </section>
 
 <section>
@@ -90,47 +92,83 @@
         <h3>.NET Developer</h3>
         <p class="meta">Migros Ticaret A.Ş. | İzmir, Türkiye | Jul 2022 - Present</p>
         <ul>
-            <li>Build and maintain enterprise backend applications for one of Türkiye's largest retailers.</li>
-            <li>Develop services and web modules with .NET Core and ASP.NET MVC.</li>
-            <li>Write and tune Oracle PL/SQL procedures and queries on the data side.</li>
+            <li>Develop and maintain enterprise backend applications for Türkiye's leading grocery retailer.</li>
+            <li>Build services and web modules with C#, .NET Core and ASP.NET MVC.</li>
+            <li>Write and tune the Oracle PL/SQL procedures and queries behind these applications.</li>
+            <li>Implement the supporting web interfaces with JavaScript, jQuery and CSS.</li>
         </ul>
         <p class="tech"><b>Technologies:</b> C#, .NET Core, ASP.NET MVC, Oracle PL/SQL, JavaScript, jQuery, CSS</p>
-    </div>
-
-    <div class="job">
-        <h3>R&amp;D Software Developer</h3>
-        <p class="meta">Probel Software Inc. | İzmir, Türkiye | Feb 2019 - Jul 2022</p>
-        <ul>
-            <li>Backend developer on the Hospital Information Management System used by hospitals across Türkiye.</li>
-            <li>Built business intelligence and purchasing applications for provincial health directorates.</li>
-        </ul>
-        <p class="tech"><b>Technologies:</b> C#, ASP.NET MVC, Oracle PL/SQL, JavaScript</p>
     </div>
 
     <div class="job">
         <h3>Freelance Software Developer</h3>
         <p class="meta">Self-employed | İzmir, Türkiye | Mar 2018 - Present</p>
         <ul>
-            <li>Built and deployed web applications for İZOGEM, Bornova Municipality, Barış Dalgıç Real Estate, Dalgıç Pen and A'ppetit Cafe.</li>
+            <li>Delivered 5 web applications end to end, from database design to deployment and hosting.</li>
+            <li>Built sites and web applications for İZOGEM (2020), Bornova Municipality (2020), Barış Dalgıç Real Estate (2021), Dalgıç Pen (2019) and A'ppetit Cafe.</li>
         </ul>
         <p class="tech"><b>Technologies:</b> C#, .NET Core, ASP.NET MVC, MySQL, HTML, CSS, JavaScript</p>
+    </div>
+
+    <div class="job">
+        <h3>R&amp;D Software Developer</h3>
+        <p class="meta">Probel Software Inc. | İzmir, Türkiye | Feb 2019 - Jul 2022</p>
+        <ul>
+            <li>Developed backend modules of the Hospital Information Management System used by hospitals across Türkiye.</li>
+            <li>Built a business intelligence application for provincial health directorates.</li>
+            <li>Developed a purchasing application for provincial health directorates.</li>
+            <li>Wrote Oracle PL/SQL procedures and queries for the data layer of these products.</li>
+        </ul>
+        <p class="tech"><b>Technologies:</b> C#, ASP.NET MVC, Oracle PL/SQL, JavaScript</p>
     </div>
 
     <div class="job">
         <h3>Intern Software Developer</h3>
         <p class="meta">Image Software | İzmir, Türkiye | Mar 2018 - Jun 2018</p>
         <ul>
-            <li>Worked on hotel management systems with ASP.NET MVC.</li>
+            <li>Developed features for hotel information management systems with ASP.NET MVC.</li>
         </ul>
+        <p class="tech"><b>Technologies:</b> C#, ASP.NET MVC, SQL</p>
     </div>
+</section>
+
+<section>
+    <h2>Education</h2>
+    <div class="entry">
+        <h3>Master of Science (M.Sc.) in Software Engineering</h3>
+        <p class="meta">İzmir Kâtip Çelebi University | İzmir, Türkiye | Feb 2020 - Aug 2021</p>
+        <p>Non-thesis master's programme. GPA 3.80 / 4.00.</p>
+    </div>
+    <div class="entry">
+        <h3>Bachelor of Science (B.Sc.) in Mathematics</h3>
+        <p class="meta">Akdeniz University | Antalya, Türkiye | Sep 2010 - Jul 2017</p>
+    </div>
+</section>
+
+<section class="skills">
+    <h2>Skills</h2>
+    <p><b>Backend:</b> C#, .NET 10, .NET Core, ASP.NET Core, ASP.NET MVC, Web API, REST, Entity Framework Core, ADO.NET, OOP</p>
+    <p><b>Mobile:</b> .NET MAUI, Xamarin, iOS, Android, App Store and Google Play publishing</p>
+    <p><b>Databases:</b> Oracle, PL/SQL, MySQL, MariaDB, T-SQL, SQL</p>
+    <p><b>Frontend:</b> HTML5, CSS3, JavaScript, jQuery, Bootstrap, Razor</p>
+    <p><b>Tools and Platforms:</b> Git, GitHub, Azure DevOps, Visual Studio, Linux, Apache, systemd</p>
+</section>
+
+<section>
+    <h2>Languages</h2>
+    <ul>
+        <li>Turkish: Native</li>
+        <li>English: Professional working proficiency</li>
+    </ul>
 </section>
 
 <section>
     <h2>Projects</h2>
     <div class="entry flow">
         <h3>Cordelia Software - personal mobile apps</h3>
-        <p class="meta">Own brand | <a class="nw" href="https://cordeliasoftware.net">cordeliasoftware.net</a> | iOS and Android | Built end to end with .NET MAUI, ASP.NET Core Web API and MariaDB</p>
+        <p class="meta">Own brand | <a class="nw" href="https://cordeliasoftware.net">cordeliasoftware.net</a> | iOS and Android</p>
         <ul>
+            <li>Designed, built and published 5 mobile apps on the App Store and Google Play with .NET MAUI, ASP.NET Core Web API and MariaDB.</li>
             <li><b>Kişi Başı</b> (Finance): splits shared expenses with friends and works out who owes whom, with real time sync.</li>
             <li><b>SporkoLig</b> (Sports): create football, basketball and volleyball leagues, manage fixtures and track player statistics.</li>
             <li><b>Nöbetçi Eczane Bulucu TR</b> (Health): on duty pharmacy finder for all of Türkiye with map and directions.</li>
@@ -142,30 +180,19 @@
 </section>
 
 <section>
-    <h2>Education</h2>
-    <div class="entry">
-        <h3>M.Sc. Software Engineering</h3>
-        <p class="meta">İzmir Kâtip Çelebi University | İzmir, Türkiye | 2020 - 2021 | GPA 3.80 / 4.00</p>
-    </div>
-    <div class="entry">
-        <h3>B.Sc. Mathematics</h3>
-        <p class="meta">Akdeniz University | Antalya, Türkiye | 2010 - 2017</p>
-    </div>
-</section>
-
-<section>
-    <h2>Certifications and Training</h2>
+    <h2>Courses and Certifications</h2>
     <div class="entry">
         <h3>.NET Software Development Program (300 hours)</h3>
         <p class="meta">Bilge Adam Academy | İzmir, Türkiye | Jun 2018 - Sep 2018 | Certificate of Achievement, score 92</p>
-        <p>Microsoft Official Courses: Programming in C#; Developing ASP.NET MVC 4 Web Applications; HTML5 with JavaScript and CSS3.</p>
+        <p>Microsoft Official Courses: Programming in C#; Developing ASP.NET MVC 4 Web Applications; Programming in HTML5 with JavaScript and CSS3.</p>
     </div>
 </section>
 
 <section>
     <h2>Achievements and Interests</h2>
     <ul>
-        <li>Bridge, Turkey National Team: silver medal, 28th European Youth Team Championships (2022); also 2015, 2016, 2017.</li>
+        <li>Bridge, Turkey National Team: silver medal at the 28th European Youth Team Championships (Veldhoven, 2022).</li>
+        <li>Bridge, Turkey National Team: European Youth Championships in 2015, 2016 and 2017.</li>
         <li>Pétanque, Turkey National Team: European Open Team Championships (Göteborg, 2011).</li>
     </ul>
 </section>
