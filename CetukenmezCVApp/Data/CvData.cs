@@ -61,7 +61,7 @@ public static class CvData
                 "Backend developer at Türkiye's leading grocery retailer, building and maintaining .NET Core and MVC services with Oracle PL/SQL on the data side.",
                 [".NET Core", "ASP.NET MVC", "PL/SQL", "JavaScript"], IsCurrent: true),
             new(".NET Developer", "Probel Software", null, "Feb 2019 – July 2022",
-                "Backend developer on a hospital information management system used across Türkiye. Also built business-intelligence and " +
+                "Worked across almost all modules of Probel's hospital information management system, used in 104 hospitals in every region of Türkiye. Also built business-intelligence and " +
                 "purchasing applications for provincial health directorates.",
                 [".NET", "PL/SQL", "Business Intelligence"]),
             new("Freelance Software Developer", "Self-employed", null, "March 2018 – Present",
@@ -74,7 +74,8 @@ public static class CvData
 
         Education:
         [
-            new("M.Sc. Software Engineering", "İzmir Kâtip Çelebi University", "2020 – 2021", ["GPA 3.80 / 4.00"]),
+            new("M.Sc. Software Engineering", "İzmir Kâtip Çelebi University", "2020 – 2021",
+                ["GPA 3.80 / 4.00", "Graduation project: Smart Baby Monitoring System (cry detection with sound sensors, phone notifications)"]),
             new(".NET Educational Program (300 hours)", "Bilge Adam Academy", "2018",
                 ["Certificate of Achievement, score 92", "MOC: Developing ASP.NET MVC 4 Web Applications", "MOC: Programming in HTML5 with JavaScript and CSS3"]),
             new("B.Sc. Mathematics", "Akdeniz University", "2010 – 2017", ["GPA 2.51 / 4.00"]),
