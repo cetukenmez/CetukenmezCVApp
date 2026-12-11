@@ -143,9 +143,9 @@ public static class CvData
             // "https://cordeliasoftware.net/kliffo?mgz=ios&s=cv" / "…mgz=android&s=cv" and drop IsComingSoon.
             new("Kliffo", "TV & Movies", "fa-solid fa-film",
                 "Never forget where you left off",
-                "A TV series and movie tracker: mark the episodes you watch, see where you left off and get notified when new episodes and seasons arrive. Strong on Turkish series, with IMDb links, where-to-watch info, stats and friends.",
+                "A TV series and movie tracker: mark the episodes you watch, see where you left off and get notified when new episodes and seasons arrive. Also IMDb links, where-to-watch info, stats and friends.",
                 "/images/projects/kliffo.webp", "#d85a30",
-                ["Episode tracking & continue watching", "New episode alerts", "Turkish series focus"],
+                ["Episode tracking & continue watching", "New episode alerts", "Watch stats & friends"],
                 [".NET MAUI", "ASP.NET Core API", "MariaDB", "TMDB API"],
                 [
                     new("apple", ""),
