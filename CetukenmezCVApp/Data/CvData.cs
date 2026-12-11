@@ -139,6 +139,19 @@ public static class CvData
                     new("google", "https://cordeliasoftware.net/butceplanla?mgz=android&s=cv"),
                 ],
                 IsNew: true),
+            // In development, not in the stores yet: the badges are not links. Once live, give them the short links
+            // "https://cordeliasoftware.net/kliffo?mgz=ios&s=cv" / "…mgz=android&s=cv" and drop IsComingSoon.
+            new("Kliffo", "TV & Movies", "fa-solid fa-film",
+                "Never forget where you left off",
+                "A TV series and movie tracker: mark the episodes you watch, see where you left off and get notified when new episodes and seasons arrive. Strong on Turkish series, with IMDb links, where-to-watch info, stats and friends.",
+                "/images/projects/kliffo.webp", "#d85a30",
+                ["Episode tracking & continue watching", "New episode alerts", "Turkish series focus"],
+                [".NET MAUI", "ASP.NET Core API", "MariaDB", "TMDB API"],
+                [
+                    new("apple", ""),
+                    new("google", ""),
+                ],
+                IsComingSoon: true),
         ],
 
         Achievements:
