@@ -270,9 +270,9 @@
                     <div class="store-buttons">
                         @foreach (var store in project.Stores)
                         {
-                            if (project.IsComingSoon)
+                            if (project.IsComingSoon || string.IsNullOrEmpty(store.Url))
                             {
-                                @* Not in the stores yet: a quiet badge that is not a link *@
+                                @* Not in this store yet: a quiet badge that is not a link *@
                                 <span class="store-btn is-soon" aria-disabled="true">
                                     <i class="fa-brands @(store.Store == "apple" ? "fa-apple" : "fa-google-play")" aria-hidden="true"></i>
                                     <span><small>Coming soon to</small>@(store.Store == "apple" ? "App Store" : "Google Play")</span>

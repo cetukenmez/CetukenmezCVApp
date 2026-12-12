@@ -126,8 +126,7 @@ public static class CvData
                 [
                     new("apple", "https://cordeliasoftware.net/hesapradari?mgz=ios&s=cv"),
                     new("google", "https://cordeliasoftware.net/hesapradari?mgz=android&s=cv"),
-                ],
-                IsNew: true),
+                ]),
             new("Bütçe Planla", "Finance", "fa-solid fa-wallet",
                 "See the end of the month today",
                 "Enter your salary, rent, loans and cards once; see what's left this month, upcoming payments and the end of the month ahead of time. Personal or shared family budget.",
@@ -137,10 +136,9 @@ public static class CvData
                 [
                     new("apple", "https://cordeliasoftware.net/butceplanla?mgz=ios&s=cv"),
                     new("google", "https://cordeliasoftware.net/butceplanla?mgz=android&s=cv"),
-                ],
-                IsNew: true),
-            // In development, not in the stores yet: the badges are not links. Once live, give them the short links
-            // "https://cordeliasoftware.net/kliffo?mgz=ios&s=cv" / "…mgz=android&s=cv" and drop IsComingSoon.
+                ]),
+            // On Google Play since 2026-12-12, not on the App Store yet: an empty URL shows that store as "Coming soon".
+            // Once on the App Store, give it "https://cordeliasoftware.net/kliffo?mgz=ios&s=cv".
             new("Kliffo", "TV & Movies", "fa-solid fa-film",
                 "Never forget where you left off",
                 "A TV series and movie tracker: mark the episodes you watch, see where you left off and get notified when new episodes and seasons arrive. With IMDb links, where-to-watch info and stats.",
@@ -149,9 +147,9 @@ public static class CvData
                 [".NET MAUI", "ASP.NET Core API", "MariaDB", "TMDB API"],
                 [
                     new("apple", ""),
-                    new("google", ""),
+                    new("google", "https://cordeliasoftware.net/kliffo?mgz=android&s=cv"),
                 ],
-                IsComingSoon: true),
+                IsNew: true),
         ],
 
         Achievements:
