@@ -35,7 +35,7 @@ public static class CvData
         Stats:
         [
             new("8+", "Years of experience"),
-            new("5", "Published mobile apps"),
+            new("6", "Published mobile apps"),
             new("5", "European championships"),
             new("1", "European silver medal"),
         ],
@@ -137,8 +137,6 @@ public static class CvData
                     new("apple", "https://cordeliasoftware.net/butceplanla?mgz=ios&s=cv"),
                     new("google", "https://cordeliasoftware.net/butceplanla?mgz=android&s=cv"),
                 ]),
-            // On Google Play since 2026-12-12, not on the App Store yet: an empty URL shows that store as "Coming soon".
-            // Once on the App Store, give it "https://cordeliasoftware.net/kliffo?mgz=ios&s=cv".
             new("Kliffo", "TV & Movies", "fa-solid fa-film",
                 "Never forget where you left off",
                 "A TV series and movie tracker: mark the episodes you watch, see where you left off and get notified when new episodes and seasons arrive. With IMDb links, where-to-watch info and stats.",
@@ -146,7 +144,7 @@ public static class CvData
                 ["Episode tracking & continue watching", "New episode alerts", "Where to watch & IMDb links"],
                 [".NET MAUI", "ASP.NET Core API", "MariaDB", "TMDB API"],
                 [
-                    new("apple", ""),
+                    new("apple", "https://cordeliasoftware.net/kliffo?mgz=ios&s=cv"),
                     new("google", "https://cordeliasoftware.net/kliffo?mgz=android&s=cv"),
                 ],
                 IsNew: true),
